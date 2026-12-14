@@ -13,10 +13,10 @@ const software=labProjects(lang)[1]!.projects;
     <p id="python">{t.families.software.text}</p><span id="python-title"></span>
   </header>
   <ol class="project-rows" aria-label={t.families.software.heading}>
-    {software.map((project,i)=><li id={project.id} class="project-tile lg-rim lg--frost">
+    {software.map((project,i)=><li id={project.id} class="project-tile">
       <span class="project-number" aria-hidden="true">0{i+1}</span>
       <div><h2 id={`${project.id}-title`}><a href={project.href}>{project.name}</a></h2><p>{project.description}</p><p class="project-state">{es?"Proyecto personal · Código público · Ejecución local":"Personal project · Public code · Runs locally"}</p></div>
-      <a class="lg lg--clear lg-round project-explore" data-lg data-lg-depth="5" data-lg-bezel="9" href={project.href} data-lg-press aria-label={`${es?"Explorar":"Explore"} ${project.name}`}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="round-control project-explore" href={project.href} aria-label={`${es?"Explorar":"Explore"} ${project.name}`}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </li>)}
   </ol>
 

@@ -1,0 +1,75 @@
+---
+import type { Lang } from "../i18n";
+import { portfolioCopy } from "../i18n/portfolio";
+import { labProjects } from "./projects";
+import RadialGallery from "./RadialGallery.astro";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = portfolioCopy[lang];
+const categories = labProjects(lang);
+const total = categories.reduce((count, group) => count + group.projects.length, 0);
+---
+<section id="work" class="pf-work" aria-labelledby="projects-title">
+  <div id="projects">
+    <h2 id="projects-title" data-reveal><span>{copy.work[0]} <span class="pf-key">{copy.work[1]}</span></span></h2>
+    <RadialGallery lang={lang}>
+      <summary>
+        <span class="all">{copy.all} ({total})</span>
+        <span class="selected">{copy.selected}</span>
+        <svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M0 10h26m-7-7 7 7-7 7"/>
+        </svg>
+      </summary>
+    </RadialGallery>
+  </div>
+</section>
+
+<style>
+  .pf-work { width: var(--spread); margin-inline: auto; padding-top: clamp(20px, 2vw, 40px); }
+  #projects { position: relative; }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-right: 210px;
+    min-height: 44px;
+    font: 400 clamp(26px, 2.5vw, 44px)/1.1 Anton, Impact, sans-serif;
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+  }
+  h2::after { content: ""; height: 1px; background: var(--lab-edge); flex: 1; }
+  summary {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-height: 44px;
+    list-style: none;
+    display: flex;
+    gap: 12px;
+    padding-inline: 18px;
+    border-radius: 999px;
+    border: 1px solid var(--pf-line);
+    align-items: center;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: .03em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline-offset: 4px; }
+  :global(html[data-motion="on"]) :is(summary, summary svg) {
+    transition: transform 250ms var(--lab-control-ease), rotate 250ms var(--lab-control-ease), color 160ms ease, background-color 160ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    summary:hover svg { transform: translateX(4px); }
+  }
+  :global(details:not([open])) .selected, :global(details[open]) .all { display: none; }
+  :global(details[open]) summary svg { rotate: 180deg; }
+  @media (max-width: 660px) {
+    h2 { margin-right: 132px; font-size: clamp(20px, 5.8vw, 28px); text-wrap: balance; }
+    h2::after { display: none; }
+    summary { padding-inline: 10px; font-size: 11px; gap: 6px; }
+    summary svg { width: 18px; }
+  }
+</style>

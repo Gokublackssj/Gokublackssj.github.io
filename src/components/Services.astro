@@ -22,7 +22,7 @@ const planHref = (id: PackageId) => `${paths[lang]}?plan=${id}#contact`;
     <div class="section-head">
       <h2 id="services-title" class="display" data-reveal>{s.heading}</h2>
       <p data-reveal>
-        <a class="text-link category-link" href={`${paths[lang]}#contact`}>{lang === "es" ? "CV y contacto" : "CV & contact"}</a>
+        <a class="text-link category-link" href={`${paths[lang]}#contact`}>{lang === "es" ? "Hablar de mi web" : "Discuss my website"}</a>
       </p>
     </div>
 
@@ -63,7 +63,7 @@ const planHref = (id: PackageId) => `${paths[lang]}?plan=${id}#contact`;
               {
                 packageIds.map((id) => (
                   <td>
-                    <a class="lg lg--frost interior-button" data-lg-press href={planHref(id)} data-plan={id}>
+                    <a class="interior-button" href={planHref(id)} data-plan={id}>
                       {pk.cta}<span class="visually-hidden">: {pk.items[id].name}</span>
                     </a>
                   </td>
@@ -93,7 +93,7 @@ const planHref = (id: PackageId) => `${paths[lang]}?plan=${id}#contact`;
                   <dd>{pk.price}</dd>
                 </div>
               </dl>
-              <a class="lg lg--frost interior-button" data-lg-press href={planHref(id)} data-plan={id}>
+              <a class="interior-button" href={planHref(id)} data-plan={id}>
                 {pk.cta}<span class="visually-hidden">: {pk.items[id].name}</span>
               </a>
               </details>
@@ -111,9 +111,8 @@ const planHref = (id: PackageId) => `${paths[lang]}?plan=${id}#contact`;
       <a class="text-link category-link" href={localizedPath(lang,"/projects/websites/")} data-reveal>{pk.see}</a>
     </section>
 
-    <!-- Block B: Python, data and automation work, separate from the website
-         packages. The projects themselves are in Projects. -->
-    <section class="data-services" aria-labelledby="data-services-title">
+    <details class="data-services interior-background">
+      <summary>{lang === "es" ? "Otros proyectos en Python" : "Other projects in Python"}</summary>
       <div class="family-head">
         <h3 id="data-services-title" class="display" data-reveal>{s.data.heading}</h3>
         <p data-reveal>{s.data.text}</p>
@@ -124,14 +123,13 @@ const planHref = (id: PackageId) => `${paths[lang]}?plan=${id}#contact`;
             <li id={`service-${item.id}`} data-reveal>
               <h4>{item.title}</h4>
               <p>{item.problem}</p>
-              <p class="service-delivery"><strong>{s.data.delivery}</strong> {item.delivery}</p>
+              <p class="service-delivery"><strong>{s.data.delivery}</strong><br />{item.delivery}</p>
               <a class="text-link service-evidence" href={legacyHref(lang,item.evidence.replace(/^#/,""))}>{item.proof}</a>
-              <a class="lg lg--frost interior-button service-contact" data-lg-press href={`${paths[lang]}?plan=${item.id}#contact`} data-plan={item.id}>{s.data.cta}<span class="visually-hidden">: {item.title}</span></a>
             </li>
           ))
         }
       </ul>
       <a class="text-link category-link" href={localizedPath(lang,"/projects/")} data-reveal>{s.data.see}</a>
-    </section>
+    </details>
   </div>
 </section>

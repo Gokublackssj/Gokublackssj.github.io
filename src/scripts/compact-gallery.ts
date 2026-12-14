@@ -1,4 +1,3 @@
-import {refreshLiquidGlass} from "../portfolio/liquid-glass";
 import {motionAllowed} from "./motion-preference";
 import {createLabScope} from "../portfolio/lifecycle";
 // Native horizontal scroll keeps touch, vertical page scroll and no-JS usable.
@@ -18,10 +17,8 @@ export function initCompactGalleries(){
     expand.hidden=false;
     let index=0,frame=0;
     const update=()=>{
-      const oldIndex=index;
       const x=track.getBoundingClientRect().left;
       index=slides.reduce((best,slide,i)=>Math.abs(slide.getBoundingClientRect().left-x)<Math.abs(slides[best]!.getBoundingClientRect().left-x)?i:best,0);
-      if(index!==oldIndex)refreshLiquidGlass();
       prev.disabled=index===0;next.disabled=index===slides.length-1;
       position.value=`${index+1} / ${slides.length}`;
       slides.forEach((slide,i)=>{slide.querySelector<HTMLAnchorElement>("a")!.tabIndex=i===index?0:-1;});
@@ -34,7 +31,6 @@ export function initCompactGalleries(){
       if(focusImage)slides[target]!.querySelector<HTMLAnchorElement>("a")!.focus({preventScroll:true});
     };
     scope.listen(expand,"click",()=>slides[index]!.querySelector<HTMLAnchorElement>("a")!.click());
-    scope.listen(track,"load",()=>refreshLiquidGlass(),{capture:true});
     scope.listen(prev,"click",()=>select(index-1));scope.listen(next,"click",()=>select(index+1));
     scope.listen(track,"keydown",event=>{
       const e=event as KeyboardEvent;

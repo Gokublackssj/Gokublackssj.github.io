@@ -3,17 +3,19 @@ import "./technology-icons.css";
 import TechnologyIcon from "./TechnologyIcon.astro";
 import IconCredits from "./IconCredits.astro";
 import { technologyGroups } from "./technologies";
+import { portfolioCopy } from "../i18n/portfolio";
 import type { Lang } from "../i18n";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const tools = portfolioCopy[lang].tools;
 const es = lang === "es";
 const newTab = es ? "se abre en una pestaña nueva" : "opens in a new tab";
 let index = 0;
 ---
 <section class="lab-technologies" aria-labelledby="technologies-title">
   <div class="lab-technologies-head" data-reveal>
-    <h2 id="technologies-title">{es ? "Tecnología, con propósito." : "Technology, with purpose."}</h2>
-    <p>{es ? "Las herramientas detrás de estos proyectos. Cada una enlaza al repositorio donde la uso." : "The tools behind these projects. Each one links to the repository where I use it."}</p>
+    <h2 id="technologies-title">{tools[0]} <span class="pf-key">{tools[1]}</span></h2>
+    <p>{es ? "Elige una tecnología para ver cómo la usé en el código de un proyecto." : "Choose a tool to see how I used it in a project’s source code."}</p>
   </div>
   <div class="lab-tech-groups">
     {technologyGroups.map((group) => (

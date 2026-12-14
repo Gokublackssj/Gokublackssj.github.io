@@ -1,5 +1,4 @@
 import { chooseMotion, storedChoice } from "../scripts/motion-preference";
-import { setMaterial } from "./liquid-glass";
 import { createLabScope } from "./lifecycle";
 
 const KEY = "luisdataworks:lab:effects";
@@ -11,17 +10,13 @@ export function initEffectsControl() {
   if (!button) return;
   const scope = createLabScope(); owned = scope;
   const root = document.documentElement;
-  const contrast = matchMedia("(prefers-contrast: more)");
-  const forced = matchMedia("(forced-colors: active)");
   let full = false;
   try { full = localStorage.getItem(KEY) === "full" && storedChoice() === "on"; } catch {}
   const paint = () => {
     root.toggleAttribute("data-effects-full", full);
-    root.toggleAttribute("data-ignore-rt", full);
     button.setAttribute("aria-pressed", String(full));
     button.textContent = (full ? button.dataset.full : button.dataset.system)!;
     button.title = (full ? button.dataset.reset : button.dataset.enable)!;
-    setMaterial(contrast.matches || forced.matches ? "css" : full ? "clear" : "lens");
   };
   const save = () => {
     try { if (full) localStorage.setItem(KEY, "full"); else localStorage.removeItem(KEY); } catch {}
@@ -55,9 +50,7 @@ export function initEffectsControl() {
     chooseMotion(motion);
     paint();
   });
-  scope.listen(contrast, "change", paint);
-  scope.listen(forced, "change", paint);
-  scope.onDispose(() => { delete root.dataset.effectsFull; delete root.dataset.ignoreRt; });
+  scope.onDispose(() => { delete root.dataset.effectsFull; });
   if (!full) save();
   paint(); button.hidden = false;
 }

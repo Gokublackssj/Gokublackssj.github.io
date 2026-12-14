@@ -6,10 +6,9 @@ export const es: Dict = {
   lang: "es",
   locale: "es_BO",
   meta: {
-    title: "Luis Pimentel · Webs, Python y automatización",
-    description:
-      "Sitios web, herramientas de datos y APIs en Python por Luis Pimentel, en Bolivia. Proyectos personales y demos conceptuales. Disponible para proyectos freelance y puestos junior.",
-    ogAlt: "Pantalla de revisión de QuoteFlow con una celda corregida resaltada",
+    title: "Luis Pimentel · Diseño y desarrollo web para negocios",
+    description: "Diseño páginas web, cartas digitales y catálogos para pequeños negocios. Explora mis demos para restaurantes, cafeterías y hoteles. Trabajo en remoto desde Bolivia.",
+    ogAlt: "Página de inicio de Ají de Altura, demo de un restaurante boliviano",
   },
   a11y: {
     skip: "Saltar al contenido",
@@ -48,7 +47,7 @@ export const es: Dict = {
   projectsIntro: {
     heading: "Proyectos destacados",
     text:
-      "Conoce el problema, lo que construí y cómo probarlo. Las herramientas Python son proyectos personales; las webs de la cafetería y el hotel son conceptos para negocios ficticios.",
+      "Conoce el problema, lo que construí y cómo probarlo. Las herramientas Python son proyectos personales; las webs del restaurante, la cafetería y el hotel son conceptos para negocios ficticios.",
     index: {
       label: "Categorías de proyectos",
       web: (sites: number, demos: number, planned: number) =>
@@ -65,7 +64,7 @@ export const es: Dict = {
   families: {
     websites: {
       heading: "Desarrollo web",
-      text: "Mi portafolio y dos sitios conceptuales publicados muestran el diseño y las interacciones que puedo construir. La cafetería y el hotel son negocios ficticios, no trabajos para clientes.",
+      text: "Mi portafolio y tres demos para negocios ficticios muestran cómo diseño sitios web para un restaurante, una cafetería y un hotel.",
       index: "Sitios web para una persona, un negocio o un producto, y una demo conceptual de cada paquete.",
       purpose: "Propósito",
       features: "Qué incluye",
@@ -301,8 +300,8 @@ export const es: Dict = {
     legend: "QF QuoteFlow · LF LeadFlow · BDE Book Data Extractor Pro",
   },
   demos: {
-    heading: "Así se ve cada paquete",
-    text: "Una demo conceptual por paquete, cada una un sitio independiente para un negocio ficticio. Cada demo aparece aquí cuando está construida y publicada.",
+    heading: "Demos de sitios web",
+    text: "Explora la carta de Ají de Altura, la cafetería Hervor y las habitaciones del hotel Aurea. Los tres negocios son ficticios.",
     concept: "Demo conceptual: un negocio ficticio",
     inProgress: "Proyecto futuro",
     comingText: "Aún no está construida: no hay demo que abrir. Su vista previa y su enlace aparecerán aquí cuando se publique.",
@@ -322,11 +321,11 @@ export const es: Dict = {
   },
   services: {
     heading: "Qué puedo resolver",
-    text: "Una web para presentar tu negocio o una herramienta para organizar sus datos. Acordamos una entrega concreta y su alcance antes de empezar.",
+    text: "Compara las opciones para tu negocio. Antes de empezar, acordamos por escrito qué incluye tu web y cuánto costará.",
     packages: {
       heading: "Desarrollo web",
       see: "Ver mi sitio y las demos conceptuales en Desarrollo web",
-      text: "Tres paquetes que se diferencian en alcance, diseño e interacción, no solo en tamaño. Ninguno necesita backend.",
+      text: "Elige entre una página para presentar tu negocio, un sitio con varias secciones o una experiencia con animaciones a medida.",
       caption: "Qué incluye cada paquete de sitio web",
       rows: {
         best: "Ideal para",
@@ -373,9 +372,9 @@ export const es: Dict = {
     },
     data: {
       heading: "Datos, backend y automatización",
-      text: "Empezamos por la tarea que quieres mejorar. Estos proyectos personales muestran el enfoque; tus archivos, proceso y alcance requieren una evaluación propia.",
+      text: "En estos proyectos personales practico cómo importar, revisar y organizar datos.",
       see: "Ver los proyectos en Python, datos y automatización",
-      delivery: "Entrega:",
+      delivery: "Qué construí",
       cta: "Consultar esta tarea",
       items: [
         { id: "import-tool", title: "Revisar archivos antes de importar", problem: "Al copiar registros a mano se pueden colar errores y filas duplicadas.", delivery: "Una herramienta con validación, detección de duplicados y revisión. El soporte PDF depende de la estructura del archivo.", evidence: "#quoteflow", proof: "Ver el flujo de revisión en QuoteFlow" },
@@ -422,13 +421,12 @@ export const es: Dict = {
   about: {
     heading: "Sobre mí",
     body: [
-      "Si en tu negocio alguien copia datos de un Excel o un PDF a otro sistema, los revisa a mano y aun así se cuelan errores, puedo automatizar ese trabajo. Desarrollo herramientas que comprueban la información, ordenan el proceso y te dejan revisar los datos antes de guardarlos.",
-      "También hago páginas web profesionales, para que tus clientes entiendan qué ofreces y cómo contactarte.",
-      "Soy Luis Pimentel, desarrollador Python junior. Trabajo en remoto desde Potosí, Bolivia, con Python, FastAPI y PostgreSQL, y con Next.js cuando el proyecto necesita interfaz. Trabajo en español; en inglés, la comunicación será principalmente por escrito.",
+      "Soy Luis Pimentel, desarrollador web de Potosí, Bolivia. Diseño sitios para negocios que quieren mostrar sus servicios, compartir un catálogo o recibir consultas.",
+      "Trabajo en remoto y me comunico en español o en inglés por escrito. En mis proyectos personales también exploro la automatización con Python.",
     ],
     cta: "Cuéntame tu proyecto",
     opportunityHeading: "Para equipos que buscan un junior",
-    opportunityText: "También busco oportunidades junior en Python, backend o automatización. Mis repositorios públicos muestran lo que construí; puedo explicar el código y sus limitaciones.",
+    opportunityText: "También me interesan puestos junior de desarrollo web. Puedes revisar mi código y preguntarme por las decisiones de cada proyecto.",
     opportunityCta: "Proponer una oportunidad",
   },
   contact: {
@@ -472,7 +470,7 @@ export const es: Dict = {
       copied: "Mensaje copiado. Pégalo en un correo a la dirección de abajo.",
       copyFailed: "Este navegador no permitió copiar. Selecciona el mensaje de abajo y cópialo.",
       opened: "Tu aplicación de correo debería abrirse con el mensaje listo. No se envía hasta que lo envíes desde ahí. Si no se abre, copia el mensaje.",
-      how: "Desde esta página no se envía nada: tu aplicación de correo se abre con el mensaje listo, o puedes copiarlo.",
+      how: "Se abrirá tu aplicación de correo para que revises y envíes el mensaje. También puedes copiarlo.",
       subject: "Consulta desde el portafolio",
       bodyService: "Consulta",
       bodyName: "Nombre",

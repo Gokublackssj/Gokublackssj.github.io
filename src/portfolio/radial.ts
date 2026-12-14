@@ -13,6 +13,7 @@ export function initRadial() {
   const stage = root.querySelector<HTMLElement>("[data-stage]")!;
   const panels = [...root.querySelectorAll<HTMLElement>("[data-panel]")];
   const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-category]")];
+  const disclosure = root.querySelector("details")!;
   const categoryControl = root.querySelector<HTMLElement>(".radial-categories")!;
   const previous = root.querySelector<HTMLButtonElement>("[data-previous]")!;
   const next = root.querySelector<HTMLButtonElement>("[data-next]")!;
@@ -46,6 +47,7 @@ export function initRadial() {
 
   // Measured only on category changes and resize/font layout, never on wheel.
   function positionCategoryIndicator() {
+    if (!disclosure.open) return;
     const track = categoryControl.getBoundingClientRect();
     const button = buttons[categoryIndex]!.getBoundingClientRect();
     const inset = parseFloat(getComputedStyle(categoryControl).getPropertyValue("--segment-inset")) + categoryControl.clientLeft;
@@ -56,31 +58,23 @@ export function initRadial() {
     categoryControl.dataset.indicatorReady = "true";
   }
 
-  // A tilted elliptical orbit: front at 0, rear above and deeper into the page.
-  // With two items the antipodal card has its own rear position, never a clone.
+  // Three upright screens share one continuous position, including the last-to-first step.
+  // The rear screen crosses behind the others. Their edges stay parallel throughout.
   function render() {
     const items = cards();
-    const radiusX = Math.min(210, width * .27);
-    const radiusY = width < 400 ? 32 : 49;
-    const depth = width < 400 ? 95 : 130;
+    const spread = width <= 660 ? .29 : .345;
     items.forEach((card, i) => {
       const angle = (i - rotation.position) * Math.PI * 2 / items.length;
-      const front = Math.cos(angle);
-      const sine = Math.sin(angle);
-      const offset = items.length === 2 ? .47 : .17;
-      const x = reduced ? 0 : sine * radiusX + (1 - front) * radiusX * offset;
-      const y = reduced ? 0 : (front - 1) * radiusY;
-      const z = reduced ? 0 : (front - 1) * depth;
-      const tilt = reduced ? 0 : sine * 17 + (1 - front) * 5;
-      const turn = reduced ? 0 : -sine * 17;
-      const scale = reduced ? 1 : .91 + .09 * (front + 1) / 2;
-      card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateY(${turn.toFixed(2)}deg) rotateZ(${tilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-      card.style.opacity = reduced ? "1" : String(.55 + .45 * (front + 1) / 2);
-      card.style.zIndex = String(Math.round((front + 1) * 100));
+      const depth = (1 - Math.cos(angle)) / 2;
+      const x = Math.sin(angle) * width * spread;
+      const scale = 1 - depth * .32;
+      card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(2)}px, 0, 0) scale(${scale.toFixed(4)})`;
+      card.style.opacity = String(1 - .56 * depth);
+      card.style.zIndex = String(Math.round(100 * (1 - depth)));
     });
   }
 
-  function describe() {
+  function describe(direction = 0) {
     const current = selected[categoryIndex]!;
     const project = group().projects[current]!;
     root!.querySelector("[data-kind]")!.textContent = project.kind;
@@ -97,10 +91,16 @@ export function initRadial() {
     root!.querySelector("[data-position]")!.textContent = `${String(current + 1).padStart(2, "0")} / ${String(group().projects.length).padStart(2, "0")}`;
     announce.textContent = `${project.name}, ${current + 1} ${data.of} ${group().projects.length}`;
     root!.dataset.selected = project.id;
-    previous.disabled = current === 0;
-    next.disabled = current === group().projects.length - 1;
-    cards().forEach((card, i) => {
+    if (direction && !reduced) {
+      root!.querySelector(".project-caption")!.animate([
+        { transform: `translateX(${direction * 20}px)`, opacity: .25 },
+        { transform: "none", opacity: 1 },
+      ], { duration: 250, easing: "cubic-bezier(.23,1,.32,1)" });
+    }
+    const items = cards();
+    items.forEach((card, i) => {
       const active = i === current;
+      card.dataset.side = active ? "center" : i === (current + 1) % items.length ? "right" : "left";
       card.inert = !active;
       card.setAttribute("aria-hidden", String(!active));
       card.toggleAttribute("data-active", active);
@@ -115,11 +115,13 @@ export function initRadial() {
 
   function travel(target: number) {
     tween?.kill();
-    targetPosition = Math.max(0, Math.min(group().projects.length - 1, target));
-    selected[categoryIndex] = targetPosition;
-    describe();
+    const count = group().projects.length;
+    const direction = Math.sign(target - targetPosition);
+    targetPosition = target;
+    selected[categoryIndex] = ((target % count) + count) % count;
+    if (direction) describe(direction);
     if (reduced || !gsap) { settle(); return; }
-    tween = gsap.to(rotation, { position: targetPosition, duration: .62, ease: "power3.out", overwrite: true, onUpdate: render });
+    tween = gsap.to(rotation, { position: targetPosition, duration: .5, ease: "power2.inOut", overwrite: true, onUpdate: render });
   }
 
   const step = (direction: number) => travel(targetPosition + direction);
@@ -159,8 +161,9 @@ export function initRadial() {
   // One continuous burst owns at most one step, including its momentum tail.
   stage.addEventListener("wheel", (event) => {
     if (event.ctrlKey || event.metaKey || event.defaultPrevented || !event.cancelable || gesture) return;
-    if (event.target instanceof Element && event.target.closest("a, button, input, textarea, select, [contenteditable], [data-wheel-native]")) return;
-    const raw = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (event.target instanceof Element && event.target.closest("button, input, textarea, select, [contenteditable], [data-wheel-native]")) return;
+    if (Math.abs(event.deltaY) >= Math.abs(event.deltaX)) return;
+    const raw = event.deltaX;
     if (!Number.isFinite(raw) || raw === 0) return;
     const direction = Math.sign(raw);
     const now = performance.now();
@@ -171,10 +174,6 @@ export function initRadial() {
     }
     wheelLast = now;
     if (wheelConsumed) { event.preventDefault(); return; }
-    const current = selected[categoryIndex]!;
-    const atEdge = direction < 0 ? current === 0 : current === group().projects.length - 1;
-    // A NEW outward gesture at either end belongs to the page. No wrapping.
-    if (atEdge) { wheelSum = 0; return; }
     event.preventDefault();
     if (direction !== wheelDirection) { wheelSum = 0; wheelDirection = direction; }
     // Normalize line/page wheels; accumulate fractional pixel trackpad deltas.
@@ -189,14 +188,19 @@ export function initRadial() {
     if (event.target !== stage || event.altKey || event.ctrlKey || event.metaKey) return;
     const actions: Record<string, () => void> = {
       ArrowLeft: () => step(-1), ArrowRight: () => step(1),
-      Home: () => travel(0),
-      End: () => travel(group().projects.length - 1),
+      Home: () => travel(targetPosition - selected[categoryIndex]!),
+      End: () => travel(targetPosition - selected[categoryIndex]! + group().projects.length - 1),
     };
     if (actions[event.key]) { event.preventDefault(); resetWheel(); actions[event.key]!(); }
   }, { signal });
   previous.addEventListener("click", () => { resetWheel(); step(-1); }, { signal });
   next.addEventListener("click", () => { resetWheel(); step(1); }, { signal });
   buttons.forEach((button, index) => button.addEventListener("click", () => chooseCategory(index), { signal }));
+
+  disclosure.addEventListener("toggle", () => {
+    if (!disclosure.open) chooseCategory(0);
+    else positionCategoryIndicator();
+  }, { signal });
 
   stage.addEventListener("pointerdown", (event) => {
     if (!event.isPrimary || event.button !== 0) return;
@@ -226,6 +230,18 @@ export function initRadial() {
     gesture = undefined;
     cancelAnimationFrame(frame); frame = 0;
     if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
+    if (Math.hypot(dx, dy) < 8) {
+      const side = cards().find(card => {
+        if (card.hasAttribute("data-active")) return false;
+        const rect = card.getBoundingClientRect();
+        return event.clientX >= rect.left && event.clientX <= rect.right &&
+          event.clientY >= rect.top && event.clientY <= rect.bottom;
+      });
+      if (side && !(event.target as Element).closest(".radial-cover")) {
+        step(side.dataset.side === "left" ? -1 : 1);
+        return;
+      }
+    }
     travel(start + (advance ? -Math.sign(dx) : 0));
   }, { passive: true, signal });
   const cancelGesture = () => { if (gesture) { gesture = undefined; cancelAnimationFrame(frame); frame = 0; settle(); } };
@@ -254,7 +270,7 @@ export function initRadial() {
   root.dataset.enhanced = "true";
   root.setAttribute("aria-roledescription", document.documentElement.lang === "es" ? "carrusel" : "carousel");
   stage.tabIndex = 0;
-  root.querySelector<HTMLElement>(".radial-categories")!.hidden = false;
+  categoryControl.hidden = false;
   root.querySelector<HTMLElement>(".radial-navigation")!.hidden = false;
   root.querySelector<HTMLElement>(".radial-help")!.hidden = false;
   root.querySelector<HTMLElement>("[data-detail]")!.hidden = false;

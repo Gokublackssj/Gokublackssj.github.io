@@ -8,7 +8,6 @@
 // global.css run instead. The setting is read on every use, so a switch in
 // the footer applies to the next opening.
 
-import { refreshLiquidGlass } from "../portfolio/liquid-glass";
 import { motionAllowed, onMotionChange, storedChoice } from "./motion-preference";
 
 type Gsap = typeof import("gsap").gsap;
@@ -128,7 +127,6 @@ export function initLightbox() {
 
   // Without GSAP, each new screenshot fades in once it has loaded.
   img.addEventListener("load", () => {
-    refreshLiquidGlass();
     if (motionAllowed() && !flipping()) img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE_MS, easing: "ease-out" });
   });
 
@@ -190,7 +188,6 @@ export function initLightbox() {
     show(items.indexOf(link));
     dialog!.dataset.state = "opening";
     dialog!.showModal();
-    refreshLiquidGlass();
     close.focus();
     if (flipping()) {
       dialog!.dataset.state = "open";

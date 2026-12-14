@@ -1,0 +1,41 @@
+@keyframes unroll-title {
+  from { transform: translateY(96px) skewY(2.6deg); }
+  to { transform: none; }
+}
+@keyframes unroll-line {
+  from { transform: translateY(116%) rotate(5deg); }
+  to { transform: none; }
+}
+@keyframes approach {
+  to { transform: translateY(9%) scale(1.23); }
+}
+@media screen {
+  html[data-motion-preview][data-motion="on"] {
+    --line-ease: cubic-bezier(.22,.66,.23,1);
+  }
+  html[data-motion-preview][data-motion="on"] .roller text:first-of-type {
+    animation: unroll-title 980ms var(--line-ease) 140ms backwards;
+  }
+  html[data-motion-preview][data-motion="on"] .motion-mask {
+    overflow: clip;
+    overflow-clip-margin: .08em;
+  }
+  html[data-motion-preview][data-motion="on"] .motion-line {
+    display: block;
+    transform-origin: left bottom;
+  }
+  html[data-motion-preview][data-motion="on"] .motion-mask:not(.is-readable) .motion-line {
+    transform: translateY(116%) rotate(5deg);
+  }
+  html[data-motion-preview][data-motion="on"] .is-readable .motion-line {
+    animation: unroll-line 890ms var(--line-ease) var(--line-delay, 0ms) backwards;
+  }
+  #intro-title > .motion-mask { --line-delay: 320ms; }
+  #intro-title > .motion-mask + .motion-mask { --line-delay: 440ms; }
+  @supports (animation-timeline: view()) {
+    html[data-motion-preview][data-motion="on"] .pf-hero .portrait {
+      transform-origin: 50% 28%;
+      --motion: approach;
+    }
+  }
+}

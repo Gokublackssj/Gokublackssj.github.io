@@ -17,16 +17,21 @@ export type LabProject = {
   alt: string;
 };
 
-// Lab wording for the two concept demos: who it is for, what it does. Facts
-// come from src/data/demos.ts (features of the published demos).
 const site = {
+  "aji-de-altura": {
+    name: "Ají de Altura", stack: ["Astro", "TypeScript", "GSAP"],
+    es: { kind: "Restaurante boliviano · Demo conceptual", description: "Los comensales escanean un código QR en la mesa y consultan la carta de cocina boliviana desde el móvil." },
+    en: { kind: "Bolivian restaurant · Concept demo", description: "Guests scan a QR code at their table to browse the Bolivian menu on their phones." },
+  },
   aurea: {
-    es: { kind: "Demo conceptual · Hotel ficticio", description: "Web de varias páginas para un hotel boutique: explorador de habitaciones, galerías y una reserva de demostración en cinco pasos, con animaciones ligadas al scroll." },
-    en: { kind: "Concept demo · Fictional hotel", description: "A multi-page site for a boutique hotel: room explorer, galleries and a five-step demo booking, with scroll-linked animation." },
+    name: "Aurea", stack: ["Astro", "TypeScript", "GSAP"],
+    es: { kind: "Hotel boutique · Demo conceptual", description: "Los huéspedes comparan habitaciones, exploran las galerías y prueban una reserva simulada en cinco pasos." },
+    en: { kind: "Boutique hotel · Concept demo", description: "Guests compare rooms, browse photo galleries and try a five-step booking simulation." },
   },
   hervor: {
-    es: { kind: "Demo conceptual · Cafetería ficticia", description: "Web de una página pensada para el móvil: carta por categorías, aviso de «abierto ahora» con el horario de Bolivia y una reserva de mesa que prepara el mensaje sin enviar datos." },
-    en: { kind: "Concept demo · Fictional café", description: "A one-page, phone-first site: menu by category, an “open now” notice based on Bolivian hours and a table booking that prepares the message without sending data." },
+    name: "Hervor", stack: ["HTML", "CSS", "JavaScript"],
+    es: { kind: "Cafetería · Demo conceptual", description: "Los clientes pueden ver si la cafetería está abierta, consultar la carta y preparar una solicitud de reserva desde el móvil." },
+    en: { kind: "Café · Concept demo", description: "Before heading out, visitors can check if the café is open, browse the menu and draft a table request." },
   },
 } as const;
 
@@ -35,15 +40,15 @@ export function labProjects(lang: Lang): { id: string; label: string; projects: 
   const t = dicts[lang];
   const es = lang === "es";
   const details = es ? "/es/projects/" : "/projects/";
-  const published = demos.filter(isPublished);
-  const websites = (["aurea", "hervor"] as const).map((id): LabProject => {
-    const demo = published.find((item) => item.id === id)!;
+  const websites = demos.filter(isPublished).map((demo): LabProject => {
+    const { id } = demo;
+    const copy = site[id][lang];
     return {
-      id, name: id === "aurea" ? "Aurea" : "Hervor",
-      kind: site[id][lang].kind,
-      description: site[id][lang].description,
-      technologies: id === "aurea" ? ["Astro", "TypeScript", "GSAP"] : ["HTML", "CSS", "JavaScript"],
-      href: demo.url, action: es ? "Probar la demo" : "Try the demo",
+      id, name: site[id].name,
+      kind: copy.kind,
+      description: copy.description,
+      technologies: [...site[id].stack],
+      href: demo.url, action: es ? "Explorar el proyecto" : "Explore project",
       repo: demo.repo!, image: demo.media.desktop.poster, alt: demo.copy[lang].alt,
     };
   });
@@ -85,9 +90,9 @@ export const copy = {
     title: "El trabajo,", italic: "en perspectiva.",
     intro: "Sitios web con identidad. Herramientas que ordenan el trabajo. Una selección de lo que construyo.",
     back: "Volver al portafolio", lab: "Estudio de interacción", theme: "Tema oscuro", languages: "Idioma",
-    categories: "Categoría de proyectos", previous: "Proyecto anterior", next: "Proyecto siguiente",
-    help: "Rueda o desliza para elegir. En los extremos, el scroll continúa.",
-    scene: "Rueda de proyectos. Usa las flechas izquierda y derecha, Inicio y Fin.",
+    categories: "Categoría de proyectos", previous: "Proyecto anterior", next: "Siguiente proyecto",
+    help: "Desliza en horizontal o usa las flechas para elegir.",
+    scene: "Galería de proyectos. Usa las flechas izquierda y derecha, Inicio y Fin.",
     position: "de", code: "Código en GitHub", newTab: "se abre en una pestaña nueva",
     note: "Las webs son demos conceptuales para negocios ficticios. Todo el código es público en GitHub.",
     footer: "Una selección pequeña. Cada proyecto, una forma de resolver.",
@@ -99,8 +104,8 @@ export const copy = {
     intro: "Websites with an identity. Tools that bring order to work. A selection of what I build.",
     back: "Back to the portfolio", lab: "An interaction study", theme: "Dark theme", languages: "Language",
     categories: "Project category", previous: "Previous project", next: "Next project",
-    help: "Scroll or swipe to choose. At either end, page scrolling continues.",
-    scene: "Project wheel. Use Left and Right, Home and End.",
+    help: "Swipe horizontally or use the arrows to choose.",
+    scene: "Project gallery. Use Left and Right, Home and End.",
     position: "of", code: "Code on GitHub", newTab: "opens in a new tab",
     note: "The websites are concept demos for fictional businesses. All code is public on GitHub.",
     footer: "A small selection. A different problem behind each project.",

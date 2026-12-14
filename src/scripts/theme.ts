@@ -1,12 +1,9 @@
 // The header's theme switch. The inline script in Base.astro has already set
 // <html data-theme="light|dark"> before the first paint, from the visitor's
-// stored choice or their prefers-color-scheme; this module only changes it.
+// stored choice or the default for this layout.
 //
-// A choice is kept in localStorage (key shared with Base.astro) and wins over
-// the system setting on later visits and on the other language's page. Until
-// the visitor chooses, the page follows the system, also when it changes while
-// the page is open. Without JavaScript the switch stays hidden and the CSS
-// follows prefers-color-scheme on its own.
+// A saved choice applies across languages. Without one the portfolio opens
+// in dark mode and legacy pages follow the system.
 
 import { motionAllowed } from "./motion-preference";
 
@@ -30,7 +27,7 @@ function stored(): Theme | null {
 }
 
 function setChrome(theme: Theme, chosen: boolean) {
-  const chrome = root.hasAttribute("data-portfolio") ? {light:"#f5faf8",dark:"#071014"} : CHROME;
+  const chrome = root.hasAttribute("data-portfolio") ? {light:"#fcfbfa",dark:"#070506"} : CHROME;
   document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta, i) => {
     if (chosen) {
       meta.content = chrome[theme];
@@ -77,7 +74,7 @@ export function initThemeToggle(selector = "[data-theme-toggle]", animate = true
   button.addEventListener("click", toggle, { signal });
   // The circular reveal invokes the same handler after taking its snapshot.
   button.addEventListener("lab:theme-toggle", toggle, { signal });
-  system.addEventListener("change", event => { if (!stored()) apply(event.matches ? "dark" : "light", false, button, animate); }, { signal });
+  system.addEventListener("change", event => { if (!stored() && !root.hasAttribute("data-portfolio")) apply(event.matches ? "dark" : "light", false, button, animate); }, { signal });
   const cleanup = () => { controller.abort(); delete button.dataset.themeReady; };
   document.addEventListener("astro:before-swap", cleanup, { once:true, signal });
   window.addEventListener("pagehide", event => { if (!event.persisted) cleanup(); }, { signal });

@@ -31,10 +31,10 @@ const copy = t.websites[site.id];
       </ul>
     </div>
     <div class="site-actions" data-reveal>
-      <a class="lg lg--frost interior-button" data-lg-press href={site.url}>{f.live}</a>
+      <a class="interior-button" href={site.url}>{f.live}</a>
       {
         site.repo && (
-          <a class="lg lg--frost interior-button" data-lg-press href={site.repo} target="_blank" rel="noopener">
+          <a class="interior-button" href={site.repo} target="_blank" rel="noopener">
             {t.labels.repo}<span class="visually-hidden"> {t.a11y.newTab}</span>
           </a>
         )

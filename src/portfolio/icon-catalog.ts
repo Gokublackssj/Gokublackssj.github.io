@@ -1,11 +1,11 @@
 import type {Lang} from "../i18n";
-import python from "./assets/devicon/python.svg?url";
-import typescript from "./assets/devicon/typescript.svg?url";
-import react from "./assets/devicon/react.svg?url";
-import astro from "./assets/devicon/astro.svg?url";
-import fastapi from "./assets/devicon/fastapi.svg?url";
-import postgresql from "./assets/devicon/postgresql.svg?url";
-import git from "./assets/devicon/git.svg?url";
+import python from "./assets/simple-icons/python.svg?url";
+import typescript from "./assets/simple-icons/typescript.svg?url";
+import react from "./assets/simple-icons/react.svg?url";
+import astro from "./assets/simple-icons/astro.svg?url";
+import fastapi from "./assets/simple-icons/fastapi.svg?url";
+import postgresql from "./assets/simple-icons/postgresql.svg?url";
+import git from "./assets/simple-icons/git.svg?url";
 import sqlalchemy from "./assets/devicon/sqlalchemy.svg?url";
 import nextjs from "./assets/devicon/nextjs.svg?url";
 import pytest from "./assets/devicon/pytest.svg?url";
@@ -25,11 +25,11 @@ import document from "./assets/functional/document.svg?url";
 import containers from "./assets/functional/containers.svg?url";
 import code_check from "./assets/functional/code-check.svg?url";
 
-export type TechnologyMark={src:string;kind:"brand"|"functional";tone?:"dark";description?:{es:string;en:string}};
-const brand=(src:string,tone?:"dark"):TechnologyMark=>({src,kind:"brand",tone});
+export type TechnologyMark={src:string;kind:"brand"|"functional";id?:string;description?:{es:string;en:string}};
+const brand=(src:string):TechnologyMark=>({src,kind:"brand"});
 const functional=(src:string,es:string,en:string):TechnologyMark=>({src,kind:"functional",description:{es,en}});
 const marks:Record<string,TechnologyMark>={
-  python:brand(python),typescript:brand(typescript),react:brand(react,"dark"),astro:brand(astro),fastapi:brand(fastapi),postgresql:brand(postgresql),git:brand(git),sqlalchemy:brand(sqlalchemy),
+  python:brand(python),typescript:brand(typescript),react:brand(react),astro:brand(astro),fastapi:brand(fastapi),postgresql:brand(postgresql),git:brand(git),sqlalchemy:brand(sqlalchemy),
   "next.js":brand(nextjs),pytest:brand(pytest),"node:test":brand(nodejs),eslint:brand(eslint),playwright:brand(playwright),"github actions":brand(githubactions),github:brand(github),
   // HTML/CSS shows the W3C HTML5 logo (CC BY 3.0); the CSS3 shield's licence is unverified.
   "html/css":brand(html5),javascript:brand(javascript),
@@ -44,7 +44,7 @@ const marks:Record<string,TechnologyMark>={
 };
 export function technologyMark(name:string){
   const key=name.trim().toLowerCase().replace(/\s+\d.*$/,"");
-  return marks[key]??functional(code_check,"Herramienta de desarrollo","Development tool");
+  return marks[key] ? { ...marks[key], id: key } : functional(code_check,"Herramienta de desarrollo","Development tool");
 }
 export function markTitle(name:string,lang:Lang){
   const mark=technologyMark(name);

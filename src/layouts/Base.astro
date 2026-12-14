@@ -3,13 +3,12 @@ import "@fontsource-variable/source-serif-4/wght.css";
 import "@fontsource-variable/source-serif-4/wght-italic.css";
 import "@fontsource-variable/public-sans/wght.css";
 
+import Petals from "../portfolio/Petals.astro";
 import { getImage } from "astro:assets";
 import {languagePair} from "../data/routes";
 import { dicts, paths, type Lang } from "../i18n";
-import ogSource from "../assets/shots/quoteflow/correction-highlighted.png";
-// The latin fonts the first screen uses (the headline is set in both the
-// upright and the italic serif), preloaded so the hero text does not reflow
-// (and shift) when they arrive.
+import ogSource from "../assets/shots/demos/aji-desktop.jpg";
+// Only the legacy cover needs both serif styles on first paint.
 import displayFont from "@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url";
 import displayItalicFont from "@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-italic.woff2?url";
 import textFont from "@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2?url";
@@ -37,7 +36,7 @@ const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Luis Alvaro Pimentel Tacuri",
-  jobTitle: lang === "es" ? "Desarrollador Python junior" : "Junior Python developer",
+  jobTitle: lang === "es" ? "Desarrollador web" : "Web developer",
   address: { "@type": "PostalAddress", addressLocality: "Potosí", addressCountry: "BO" },
   url: new URL(paths[lang], site).href,
   sameAs: ["https://github.com/Gokublackssj"],
@@ -55,12 +54,12 @@ const person = {
     <meta name="color-scheme" content="light dark" />
     <!-- Both values match --canvas in global.css; the inline script below keeps
          the one in use when the visitor has chosen a theme. -->
-    <meta name="theme-color" content={editorial ? "#f5faf8" : "#ffffff"} media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content={editorial ? "#071014" : "#16181b"} media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content={editorial ? "#fcfbfa" : "#ffffff"} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={editorial ? "#070506" : "#16181b"} media="(prefers-color-scheme: dark)" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={displayItalicFont} as="font" type="font/woff2" crossorigin />
+    {!editorial && <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />}
+    {!editorial && <link rel="preload" href={displayItalicFont} as="font" type="font/woff2" crossorigin />}
     <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
     {
       !noindex &&
@@ -103,7 +102,7 @@ const person = {
       })();
       // Theme before the first paint, the same way: the visitor's choice from
       // the header switch (localStorage, key shared with src/scripts/theme.ts),
-      // or else their prefers-color-scheme. The CSS reads data-theme, so the
+      // otherwise dark for the portfolio or the device scheme for legacy pages. The CSS reads data-theme, so the
       // page never flashes the other theme on load or between languages.
       (function () {
         var t;
@@ -111,13 +110,13 @@ const person = {
           t = localStorage.getItem("luisdataworks:theme");
         } catch (e) {}
         var chosen = t === "light" || t === "dark";
-        if (!chosen) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        var editorial = document.documentElement.hasAttribute("data-portfolio");
+        if (!chosen) t = editorial || window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", t);
         // A chosen theme overrides the system one in the browser's own chrome too.
-        if (chosen) {
+        if (chosen || editorial) {
           document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
-            var editorial = document.documentElement.hasAttribute("data-portfolio");
-            m.setAttribute("content", t === "dark" ? (editorial ? "#071014" : "#16181b") : (editorial ? "#f5faf8" : "#ffffff"));
+            m.setAttribute("content", t === "dark" ? (editorial ? "#070506" : "#16181b") : (editorial ? "#fcfbfa" : "#ffffff"));
             m.removeAttribute("media");
           });
         }
@@ -134,6 +133,7 @@ const person = {
   </head>
   <body class={editorial ? "pf-shell" : undefined} id={editorial ? "top" : undefined}>
     <a class={editorial ? "lab-skip" : "skip-link"} href="#main">{t.a11y.skip}</a>
+    {editorial && <Petals />}
     <slot />
   </body>
 </html>

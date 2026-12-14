@@ -5,10 +5,9 @@ export const en = {
   lang: "en",
   locale: "en_US",
   meta: {
-    title: "Luis Pimentel · Websites, Python & automation",
-    description:
-      "Websites, data tools and Python APIs by Luis Pimentel in Bolivia. Explore personal projects and concept demos. Open to freelance projects and junior developer roles.",
-    ogAlt: "QuoteFlow review screen with a corrected cell highlighted",
+    title: "Luis Pimentel · Web design and development for small businesses",
+    description: "I build websites, digital menus and catalogs for small businesses. Explore my restaurant, café and hotel demos. Based in Bolivia and available for remote work.",
+    ogAlt: "Homepage of Ají de Altura, a concept website for a Bolivian restaurant",
   },
   a11y: {
     skip: "Skip to content",
@@ -51,7 +50,7 @@ export const en = {
   projectsIntro: {
     heading: "Selected projects",
     text:
-      "See the problem, what I built and how to try it. The Python tools are personal projects; the café and hotel websites are concepts for fictional businesses.",
+      "See the problem, what I built and how to try it. The Python tools are personal projects; the restaurant, café and hotel websites are concepts for fictional businesses.",
     // The two categories, side by side at the top of the section. The counts
     // are computed from src/data (projects.ts and demos.ts).
     index: {
@@ -73,7 +72,7 @@ export const en = {
   families: {
     websites: {
       heading: "Web development",
-      text: "My own portfolio and two live concept sites show the design and interactions I can build. The café and hotel are fictional businesses, not client projects.",
+      text: "My portfolio and three concept sites show how I design for a fictional restaurant, café and hotel.",
       index: "Websites for a person, a business or a product, and a concept demo for each package.",
       purpose: "Purpose",
       features: "What it has",
@@ -316,8 +315,8 @@ export const en = {
   // shown in Web development. Only published demos get a preview; the others
   // are listed as in progress.
   demos: {
-    heading: "What each package looks like",
-    text: "One concept demo per package, each a separate site for a fictional business. A demo appears here once it is built and published.",
+    heading: "Website demos",
+    text: "Explore the menu at Ají de Altura, the Hervor café and the rooms at Aurea. All three businesses are fictional.",
     concept: "Concept demo: a fictional business",
     // Only demos that have not been built yet stay here (today, Signature).
     inProgress: "Future project",
@@ -341,12 +340,12 @@ export const en = {
   // data and automation work; each block links to its category in Projects.
   services: {
     heading: "What I can help with",
-    text: "A website to present your business, or a tool to organize its data. We agree on a concrete deliverable and scope before work starts.",
+    text: "Compare options for your business. Before I start, we agree in writing on what your website will include and how much it will cost.",
     packages: {
       heading: "Web development",
       // Leads to the Web development category in Projects.
       see: "See my site and the concept demos in Web development",
-      text: "Three packages that differ in scope, design and interaction, not only in size. None of them needs a backend.",
+      text: "Choose a single page for your business, a multi-page site or a custom experience with motion designed around your content.",
       caption: "What each website package includes",
       rows: {
         best: "Best for",
@@ -393,9 +392,9 @@ export const en = {
     },
     data: {
       heading: "Data, backend & automation",
-      text: "Start with the task you want to improve. These personal projects show the approach; your files, workflow and scope need their own assessment.",
+      text: "These personal projects explore ways to import, check and organize data.",
       see: "See the projects in Python, data & automation",
-      delivery: "Deliverable:",
+      delivery: "What I built",
       cta: "Discuss this task",
       items: [
         { id: "import-tool", title: "Review files before importing", problem: "Copying records by hand lets typos and duplicate rows slip through.", delivery: "An import tool with validation, duplicate checks and a review step. PDF support depends on the file's structure.", evidence: "#quoteflow", proof: "See the review workflow in QuoteFlow" },
@@ -446,13 +445,12 @@ export const en = {
   about: {
     heading: "About",
     body: [
-      "If someone in your business copies data from Excel or PDF files into another system, checks it by hand and mistakes still get through, I can automate that work. I build tools that check the information, keep the process in order and let you review the data before it is saved.",
-      "I also build professional websites, so your customers understand what you offer and how to reach you.",
-      "I'm Luis Pimentel, a junior Python developer working remotely from Potosí, Bolivia, with Python, FastAPI and PostgreSQL, and with frontend tools such as Next.js when a project needs an interface. I work in Spanish; in English, our communication will be mainly written.",
+      "I’m Luis Pimentel, a web developer based in Potosí, Bolivia. I create websites for businesses that want to showcase their services, share a catalog or receive inquiries.",
+      "I work remotely in Spanish and written English. I also explore Python automation in my personal projects.",
     ],
     cta: "Tell me about your project",
     opportunityHeading: "For teams hiring a junior",
-    opportunityText: "I'm also looking for junior Python, backend or automation opportunities. My public repositories show what I've built; I'm happy to discuss the code and its limitations.",
+    opportunityText: "I’m also interested in junior web development roles. You can review my code and ask me about the decisions behind each project.",
     opportunityCta: "Discuss an opportunity",
   },
   contact: {
@@ -499,7 +497,7 @@ export const en = {
       copied: "Message copied. Paste it into an email to the address below.",
       copyFailed: "This browser did not let the page copy. Select the message below and copy it.",
       opened: "Your email app should open with the message ready. It is not sent until you send it from there. If the app does not open, copy the message instead.",
-      how: "Nothing is sent from this page: your email app opens with the message ready, or you can copy it.",
+      how: "Your email app will open so you can review and send the message. You can also copy it.",
       subject: "Portfolio enquiry",
       bodyService: "Enquiry",
       bodyName: "Name",

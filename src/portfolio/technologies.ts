@@ -27,9 +27,9 @@ export const technologyGroups: { id: string; label: { es: string; en: string }; 
     label: { es: "Frontend", en: "Frontend" },
     items: [
       { name: "HTML/CSS", icon: html5, color: "#E34F26", project: "portfolio", href: portfolioRepo },
-      { name: "JavaScript", icon: javascript, color: "#F0DB4F", project: "QuoteFlow", href: repos.quoteflow },
+      { name: "JavaScript", icon: javascript, color: "#F0DB4F", project: "portfolio", href: portfolioRepo },
       { name: "TypeScript", icon: typescript, color: "#3178C6", project: "LeadFlow", href: repos.leadflow },
-      { name: "React", icon: react, color: "#61DAFB", project: "QuoteFlow", href: repos.quoteflow },
+      { name: "React", icon: react, color: "#61DAFB", project: "LeadFlow", href: repos.leadflow },
       { name: "Next.js", icon: nextjs, color: "#000000", project: "LeadFlow", href: repos.leadflow },
       { name: "Astro", icon: astro, color: "#BC52EE", project: "portfolio", href: portfolioRepo },
     ],
@@ -38,8 +38,8 @@ export const technologyGroups: { id: string; label: { es: string; en: string }; 
     id: "backend",
     label: { es: "Backend", en: "Backend" },
     items: [
-      { name: "Python", icon: python, color: "#3776AB", project: "QuoteFlow", href: repos.quoteflow },
-      { name: "FastAPI", icon: fastapi, color: "#009688", project: "QuoteFlow", href: repos.quoteflow },
+      { name: "Python", icon: python, color: "#3776AB", project: "Book Data Extractor", href: repos.bookExtractor },
+      { name: "FastAPI", icon: fastapi, color: "#009688", project: "LeadFlow", href: repos.leadflow },
       { name: "PostgreSQL", icon: postgresql, color: "#4169E1", project: "LeadFlow", href: repos.leadflow },
     ],
   },

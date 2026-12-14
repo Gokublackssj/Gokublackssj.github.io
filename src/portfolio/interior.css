@@ -1,4 +1,5 @@
 /* Reading surfaces extend the approved editorial world; homepage rules stay untouched. */
+:root[data-portfolio] { --lab-serif: "Source Serif 4 Variable", Georgia, serif; }
 .interior {
   --canvas: var(--lab-paper); --ink: var(--lab-ink); --ink-2: var(--lab-muted);
   padding-top: 36px; padding-bottom: 60px;
@@ -52,7 +53,6 @@
 .interior :is(.button,.text-link,.icon-button) { font: inherit; }
 .interior .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; background: var(--lab-ink); color: var(--lab-paper); border: 1px solid var(--lab-ink); border-radius: 999px; text-decoration: none; font-size: 14px; }
 .interior .button--ghost { background: transparent; color: var(--lab-ink); border-color: var(--lab-edge); }
-.interior .button:hover { background: var(--lab-accent); color: var(--lab-paper); border-color: var(--lab-accent); }
 .interior .text-link { color: var(--lab-link-ink); font-size: 14px; }
 .interior :is(.visually-hidden,.small.visually-hidden) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .compact-gallery { min-width: 0; --gallery-image-height: clamp(220px,29vw,370px); }
@@ -157,7 +157,7 @@ html:has(dialog.lightbox[open]) { overflow:hidden; }
 .lightbox-counter { font-size:12px; color:var(--lab-muted); }
 .lightbox-caption { grid-column:1 / -1; max-width:72ch; font-size:13px; color:var(--lab-muted); margin:0; }
 .lightbox-nav { display:flex; gap:10px; }
-.lightbox .icon-button { min-width:44px; min-height:44px; padding:8px 14px; border:1px solid var(--lab-edge); border-radius:999px; background:var(--lab-glass); font-size:14px; }
+.lightbox .icon-button { min-width:44px; min-height:44px; padding:8px 14px; border:1px solid var(--lab-edge); border-radius:999px; background:var(--lab-paper); font-size:14px; }
 :where([data-motion="on"]) .lightbox { transition:opacity 200ms ease; }
 :where([data-motion="on"]) .lightbox[data-state="opening"],:where([data-motion="on"]) .lightbox[data-state="closing"] { opacity:0; }
 :where([data-motion="on"]) .lightbox[data-flip][data-state] { opacity:1; transition:none; }
@@ -204,35 +204,35 @@ html:has(dialog.lightbox[open]) { overflow:hidden; }
   .project-state,.gallery-heading > span { color:CanvasText; }
 }
 
-/* Interior actions reuse the three established materials: clear, frost and CTA.
-   Large project tiles borrow the rim only: no filter behind reading content. */
+/* Interior navigation and project controls. */
 .interior .project-rows { display:grid; gap:18px; border:0; }
 .interior .project-rows > .project-tile {
   grid-template-columns:36px minmax(0,1fr) 52px; gap:22px;
   padding:28px; border:1px solid var(--lab-edge); border-radius:22px;
-  background:linear-gradient(155deg,var(--lg-sheen),transparent 48%),var(--lg-tint);
-  box-shadow:var(--lg-inner),var(--lg-shadow);
+  background:var(--lab-card);
 }
 .project-tile:focus-within { outline:1px solid var(--lab-accent); outline-offset:3px; }
 .interior-button,.lightbox .interior-button {
   display:inline-flex; align-items:center; justify-content:center; gap:10px;
   min-height:46px; width:fit-content; max-width:100%; padding:11px 19px;
   border:0; border-radius:999px; text-decoration:none; font-size:14px;
-  line-height:1.35; font-weight:500; color:var(--lab-ink); --lg-frost:6px;
+  line-height:1.35; font-weight:500; color:var(--lab-ink);
 }
 .interior-button > svg { flex:0 0 18px; display:block; }
 .interior .data-list .interior-button { display:inline-flex; }
 .interior .plans-stack .interior-button { margin-top:20px; }
 .interior .interior-breadcrumb .interior-button { font-size:13px; }
 .interior .project-explore { width:48px; height:48px; }
-.gallery-controls button,.lightbox .lg-round { width:48px; height:48px; flex:0 0 48px; }
+.gallery-controls button,.lightbox .round-control { width:48px; height:48px; flex:0 0 48px; }
 .gallery-controls button:disabled { opacity:.48; cursor:default; }
 .gallery-controls button:disabled::after { display:none; }
 .gallery-controls output { color:var(--lab-ink); }
 .lightbox-close { gap:10px; }
 .lightbox .lightbox-close svg { margin:0; }
 .pf-effects.interior-button { padding:10px 16px; border:0; }
-.interior-contact .lg-cta { gap:12px; }
+.round-control { display:inline-grid; place-items:center; width:44px; height:44px; padding:0; border-radius:50%; }
+.interior-button, .round-control, .lightbox .interior-button { background:var(--lab-paper); color:var(--lab-ink); border:1px solid var(--pf-line); }
+
 .interior :is(.interior-button,.project-explore,.gallery-controls button,.gallery-expand):focus-visible,
 .lightbox :is(button):focus-visible,.pf-effects.interior-button:focus-visible {
   outline:2px solid var(--lab-accent); outline-offset:4px;
@@ -265,9 +265,6 @@ html:has(dialog.lightbox[open]) { overflow:hidden; }
   .interior .project-explore { width:44px; height:44px; }
   .interior .interior-related .interior-button { font-size:13px; }
   .interior .project-tech-icons { gap:12px 18px; }
-}
-@media(prefers-reduced-transparency:reduce) {
-  :root:not([data-ignore-rt]) .project-tile { background:var(--lg-solid); }
 }
 @media(prefers-contrast:more) {
   .interior .project-rows > .project-tile { background:var(--lab-paper); border:1px solid var(--lab-ink); box-shadow:none; }

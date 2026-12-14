@@ -1,5 +1,7 @@
 import type { ImageMetadata } from "astro";
 import type { Lang } from "../i18n";
+import ajiDesktop from "../assets/shots/demos/aji-desktop.jpg";
+import ajiMobile from "../assets/shots/demos/aji-mobile.jpg";
 import hervorDesktop from "../assets/shots/demos/hervor-desktop.jpg";
 import hervorMobile from "../assets/shots/demos/hervor-mobile.jpg";
 import aureaDesktop from "../assets/shots/demos/aurea-desktop.jpg";
@@ -34,8 +36,9 @@ export type DemoMedia = {
 
 export type PublishedDemo = {
   status: "published";
-  package: PackageId;
-  id: string;
+  package: PackageId | null;
+  studio?: string;
+  id: "aji-de-altura" | "hervor" | "aurea";
   /** The published demo. */
   url: string;
   /** Its repository, when public. */
@@ -50,6 +53,7 @@ export type PublishedDemo = {
       features: string[];
       /** What the preview shows, for people who cannot see it. */
       alt: string;
+      mobileAlt?: string;
     }
   >;
 };
@@ -61,6 +65,39 @@ export type Demo = PublishedDemo | PlannedDemo;
 // Essential and Professional are published; Signature is a future demo and
 // has not been built.
 export const demos: Demo[] = [
+  {
+    status: "published",
+    package: null,
+    studio: "Yalvane",
+    id: "aji-de-altura",
+    url: "https://yalvane.github.io/aji-de-altura/",
+    repo: "https://github.com/Yalvane/aji-de-altura",
+    media: { desktop: { poster: ajiDesktop }, mobile: { poster: ajiMobile } },
+    copy: {
+      es: {
+        name: "Ají de Altura",
+        goal: "Web de un restaurante de cocina boliviana con carta digital para consultar desde el móvil al escanear un código QR.",
+        features: [
+          "Portada animada con el plato de la casa",
+          "Carta por categorías y fichas de platos con ingredientes y precios",
+          "Navegación por teclado y opción de movimiento reducido",
+        ],
+        alt: "Portada de Ají de Altura con un plato de pique macho y acceso a la carta.",
+        mobileAlt: "Carta digital de Ají de Altura en móvil, con platos por categoría.",
+      },
+      en: {
+        name: "Ají de Altura",
+        goal: "A Bolivian restaurant website with a digital menu guests can open on their phones by scanning a QR code.",
+        features: [
+          "Animated home page featuring the house specialty",
+          "Menu categories and individual dishes with ingredients and prices",
+          "Keyboard navigation and reduced motion support",
+        ],
+        alt: "Ají de Altura home page featuring pique macho and a link to the menu.",
+        mobileAlt: "Ají de Altura mobile menu with dishes grouped by category.",
+      },
+    },
+  },
   {
     status: "published",
     package: "essential",
